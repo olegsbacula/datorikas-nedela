@@ -1,0 +1,1073 @@
+<!doctype html>
+<html lang="lv">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Viena darba nedēļa Datorikas nodaļas studenta dzīvē - piecu dienu stāsts ar autora fotogrāfijām, gaišo un tumšo krāsu režīmu."
+    />
+    <title>Viena darba nedēļa Datorikas nodaļas studenta dzīvē</title>
+    <style>
+      :root {
+        color-scheme: light;
+
+        --bg: #f5f4f1;
+        --main: #8fa3b5;
+        --accent: #5c6a7a;
+        --surface: color-mix(in srgb, var(--bg) 82%, var(--main));
+        --surface-2: color-mix(in srgb, var(--bg) 70%, var(--main));
+        --text: #1a1a1a;
+        --muted: color-mix(in srgb, var(--text) 62%, var(--accent));
+        --line: color-mix(in srgb, var(--main) 52%, transparent);
+        --shadow: 0 18px 55px color-mix(in srgb, var(--accent) 16%, transparent);
+        --radius: 24px;
+        --radius-sm: 14px;
+        --max: 1180px;
+        --sans:
+          system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        --serif: Georgia, "Times New Roman", serif;
+      }
+
+      body[data-theme="mono-light"] {
+        color-scheme: light;
+        --bg: #f5f4f1;
+        --main: #8fa3b5;
+        --accent: #5c6a7a;
+        --surface: color-mix(in srgb, var(--bg) 82%, var(--main));
+        --surface-2: color-mix(in srgb, var(--bg) 70%, var(--main));
+        --text: #1a1a1a;
+        --muted: color-mix(in srgb, var(--text) 62%, var(--accent));
+        --line: color-mix(in srgb, var(--main) 52%, transparent);
+        --shadow: 0 18px 55px color-mix(in srgb, var(--accent) 16%, transparent);
+      }
+
+      body[data-theme="mono-dark"] {
+        color-scheme: dark;
+
+        --bg: #121212;
+        --main: #2f3a44;
+        --accent: #5c6a7a;
+        --surface: color-mix(in srgb, var(--bg) 72%, var(--main));
+        --surface-2: color-mix(in srgb, var(--bg) 55%, var(--main));
+        --text: #e8e8e8;
+        --muted: color-mix(in srgb, var(--text) 62%, var(--accent));
+        --line: color-mix(in srgb, var(--main) 68%, transparent);
+        --shadow: 0 18px 55px rgba(0, 0, 0, 0.34);
+      }
+
+      body[data-theme="ana-light"] {
+        color-scheme: light;
+
+        --bg: #f5f4f1;
+        --main: #8fa3b5;
+        --accent: #8d9b90;
+        --surface: color-mix(in srgb, var(--bg) 82%, var(--main));
+        --surface-2: color-mix(in srgb, var(--bg) 70%, var(--main));
+        --text: #1a1a1a;
+        --muted: color-mix(in srgb, var(--text) 62%, var(--accent));
+        --line: color-mix(in srgb, var(--main) 52%, transparent);
+        --shadow: 0 18px 55px color-mix(in srgb, var(--accent) 16%, transparent);
+      }
+
+      body[data-theme="ana-dark"] {
+        color-scheme: dark;
+
+        --bg: #121212;
+        --main: #5c6a7a;
+        --accent: #8d9b90;
+        --surface: color-mix(in srgb, var(--bg) 72%, var(--main));
+        --surface-2: color-mix(in srgb, var(--bg) 55%, var(--main));
+        --text: #e8e8e8;
+        --muted: color-mix(in srgb, var(--text) 62%, var(--accent));
+        --line: color-mix(in srgb, var(--main) 68%, transparent);
+        --shadow: 0 18px 55px rgba(0, 0, 0, 0.34);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        font-family: var(--sans);
+        color: var(--text);
+        background:
+          radial-gradient(
+            circle at top left,
+            color-mix(in srgb, var(--main) 22%, transparent),
+            transparent 30rem
+          ),
+          linear-gradient(
+            180deg,
+            var(--bg) 0%,
+            var(--bg) 60%,
+            var(--surface) 100%
+          );
+        line-height: 1.65;
+        transition:
+          background 0.25s ease,
+          color 0.25s ease;
+      }
+      a {
+        color: inherit;
+      }
+      img {
+        max-width: 100%;
+        display: block;
+      }
+      .skip-link {
+        position: absolute;
+        left: -999px;
+        top: 12px;
+        background: var(--text);
+        color: var(--bg);
+        padding: 10px 14px;
+        z-index: 1000;
+        border-radius: 999px;
+      }
+      .skip-link:focus {
+        left: 12px;
+      }
+
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        backdrop-filter: blur(14px);
+        background: color-mix(in srgb, var(--bg) 82%, transparent);
+        border-bottom: 1px solid var(--line);
+      }
+      .header-inner {
+        max-width: var(--max);
+        margin: 0 auto;
+        padding: 14px 22px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 18px;
+      }
+      .brand {
+        text-decoration: none;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+      }
+      .brand span {
+        color: var(--accent);
+      }
+      .nav {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+      }
+      .nav a,
+      .theme-toggle {
+        border: 1px solid var(--line);
+        background: var(--surface);
+        color: var(--text);
+        text-decoration: none;
+        border-radius: 999px;
+        padding: 8px 12px;
+        font-size: 14px;
+        cursor: pointer;
+        transition:
+          transform 0.18s ease,
+          background 0.18s ease,
+          border-color 0.18s ease;
+      }
+      .nav a:hover,
+      .theme-trigger:hover {
+        transform: translateY(-1px);
+        border-color: var(--accent);
+      }
+      .theme-dropdown {
+        position: relative;
+      }
+      .theme-trigger {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        color: var(--text);
+        border-radius: 999px;
+        padding: 8px 12px;
+        font-size: 14px;
+        cursor: pointer;
+        transition:
+          transform 0.18s ease,
+          background 0.18s ease,
+          border-color 0.18s ease;
+      }
+      .chevron {
+        color: var(--accent);
+        font-weight: 900;
+      }
+      .theme-menu {
+        position: absolute;
+        right: 0;
+        top: calc(100% + 8px);
+        min-width: 238px;
+        padding: 8px;
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        background: var(--surface);
+        box-shadow: var(--shadow);
+        display: none;
+        z-index: 80;
+      }
+      .theme-dropdown.open .theme-menu {
+        display: grid;
+        gap: 6px;
+      }
+      .theme-option {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        border: 1px solid transparent;
+        border-radius: 13px;
+        padding: 10px 12px;
+        background: transparent;
+        color: var(--text);
+        font: inherit;
+        text-align: left;
+        cursor: pointer;
+      }
+      .theme-option:hover,
+      .theme-option.active {
+        background: var(--surface-2);
+        border-color: var(--line);
+      }
+      .theme-option.active::after {
+        content: "✓";
+        margin-left: auto;
+        color: var(--accent);
+        font-weight: 900;
+      }
+      .theme-option-icon {
+        width: 1.4em;
+        text-align: center;
+      }
+
+      .wrap {
+        max-width: var(--max);
+        margin: 0 auto;
+        padding: 28px 22px 58px;
+      }
+      .hero {
+        min-height: 620px;
+        display: grid;
+        grid-template-columns: 1.02fr 0.98fr;
+        gap: 0;
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: calc(var(--radius) + 10px);
+        background: var(--surface);
+        box-shadow: var(--shadow);
+      }
+      .hero-copy {
+        padding: clamp(28px, 6vw, 72px);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+      .eyebrow {
+        color: var(--accent);
+        text-transform: uppercase;
+        letter-spacing: 0.18em;
+        font-size: 12px;
+        font-weight: 800;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: var(--serif);
+        line-height: 1.05;
+        margin: 0;
+        letter-spacing: -0.035em;
+      }
+      h1 {
+        font-size: clamp(42px, 7vw, 82px);
+        margin-top: 16px;
+        max-width: 10ch;
+      }
+      .lead {
+        margin: 24px 0 0;
+        color: var(--muted);
+        font-size: clamp(17px, 2vw, 20px);
+        max-width: 62ch;
+      }
+      .meta-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+        margin-top: 32px;
+      }
+      .meta-card {
+        border: 1px solid var(--line);
+        border-radius: var(--radius-sm);
+        padding: 14px;
+        background: var(--surface-2);
+      }
+      .meta-card strong {
+        display: block;
+        color: var(--accent);
+        font-size: 13px;
+      }
+      .meta-card span {
+        color: var(--muted);
+        font-size: 14px;
+      }
+      .hero-photo {
+        position: relative;
+        min-height: 420px;
+      }
+      .hero-photo img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .caption {
+        position: absolute;
+        left: 18px;
+        right: 18px;
+        bottom: 18px;
+        background: color-mix(in srgb, var(--surface) 86%, transparent);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 12px 14px;
+        color: var(--muted);
+        font-size: 14px;
+        backdrop-filter: blur(12px);
+      }
+
+      .section {
+        margin-top: 26px;
+      }
+      .intro,
+      .checklist {
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        background: var(--surface);
+        padding: clamp(24px, 4vw, 42px);
+        box-shadow: var(--shadow);
+      }
+      h2 {
+        font-size: clamp(32px, 5vw, 54px);
+        margin-top: 10px;
+      }
+      .intro p,
+      .checklist p {
+        color: var(--muted);
+        max-width: 78ch;
+        margin: 18px 0 0;
+      }
+      .toc {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 24px;
+      }
+      .toc a {
+        text-decoration: none;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: 9px 14px;
+        background: var(--surface-2);
+      }
+
+      .day {
+        display: grid;
+        grid-template-columns: 0.92fr 1.08fr;
+        gap: 0;
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        overflow: hidden;
+        background: var(--surface);
+        box-shadow: var(--shadow);
+      }
+      .day:nth-child(even) {
+        grid-template-columns: 1.08fr 0.92fr;
+      }
+      .day:nth-child(even) .day-image {
+        order: 2;
+      }
+      .day-image {
+        min-height: 430px;
+        position: relative;
+        background: var(--surface-2);
+      }
+      .day-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .day-content {
+        padding: clamp(24px, 4vw, 48px);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+      .day h3 {
+        font-size: clamp(31px, 4vw, 48px);
+        margin-top: 10px;
+      }
+      .day p {
+        color: var(--muted);
+        margin: 18px 0 0;
+      }
+      .facts {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+        margin-top: 24px;
+      }
+      .fact {
+        padding: 12px;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        background: var(--surface-2);
+        font-size: 14px;
+        color: var(--muted);
+      }
+      .fact b {
+        display: block;
+        color: var(--text);
+        margin-bottom: 3px;
+      }
+      .quote {
+        margin-top: 22px;
+        padding-left: 18px;
+        border-left: 4px solid var(--accent);
+        color: var(--text);
+        font-weight: 650;
+      }
+
+      .check-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 14px;
+        margin-top: 24px;
+      }
+      .check {
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        padding: 18px;
+        background: var(--surface-2);
+      }
+      .check b {
+        display: block;
+        margin-bottom: 6px;
+      }
+      .check span {
+        color: var(--muted);
+        font-size: 14px;
+      }
+      .tools-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 14px;
+        margin-top: 24px;
+      }
+      .tool-card {
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        padding: 20px;
+        background: var(--surface-2);
+      }
+      .tool-card strong {
+        display: block;
+        margin: 10px 0 6px;
+        font-size: 18px;
+        color: var(--text);
+      }
+      .tool-card p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 14px;
+      }
+      .tool-icon {
+        width: 46px;
+        height: 46px;
+        border-radius: 14px;
+        display: grid;
+        place-items: center;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        font-size: 24px;
+      }
+      .footer {
+        margin-top: 28px;
+        padding: 26px 0 0;
+        color: var(--muted);
+        font-size: 14px;
+      }
+      .footer strong {
+        color: var(--text);
+      }
+
+      .reveal {
+        opacity: 0;
+        transform: translateY(34px);
+        transition:
+          opacity 0.7s ease,
+          transform 0.7s ease;
+        will-change: opacity, transform;
+      }
+
+      .reveal.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          scroll-behavior: auto !important;
+          transition-duration: 0.01ms !important;
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+        }
+
+        .reveal {
+          opacity: 1;
+          transform: none;
+        }
+      }
+
+      @media (max-width: 900px) {
+        .site-header {
+          position: sticky;
+        }
+
+        .header-inner {
+          padding: 8px 14px;
+          gap: 8px;
+          align-items: center;
+          flex-direction: row;
+        }
+
+        .brand {
+          font-size: 14px;
+          line-height: 1.1;
+          white-space: nowrap;
+          flex: 0 0 auto;
+        }
+
+        .nav {
+          flex: 1 1 auto;
+          flex-wrap: nowrap;
+          justify-content: flex-start;
+          gap: 6px;
+          overflow-x: auto;
+          scrollbar-width: none;
+          -webkit-overflow-scrolling: touch;
+        }
+
+        .nav::-webkit-scrollbar {
+          display: none;
+        }
+
+        .nav a,
+        .theme-trigger {
+          padding: 6px 9px;
+          font-size: 12px;
+          white-space: nowrap;
+        }
+
+        .theme-menu {
+          right: 0;
+          min-width: 210px;
+        }
+        .hero,
+        .day,
+        .day:nth-child(even) {
+          grid-template-columns: 1fr;
+        }
+        .day:nth-child(even) .day-image {
+          order: 0;
+        }
+        .hero-photo,
+        .day-image {
+          min-height: 330px;
+        }
+        .meta-grid,
+        .facts,
+        .check-grid,
+        .tools-grid {
+          grid-template-columns: 1fr;
+        }
+        h1 {
+          max-width: 12ch;
+        }
+      }
+
+
+      @media (max-width: 560px) {
+        .header-inner {
+          padding: 7px 10px;
+        }
+
+        .brand {
+          font-size: 13px;
+          max-width: 92px;
+          white-space: normal;
+        }
+
+        .nav a,
+        .theme-trigger {
+          padding: 5px 8px;
+          font-size: 11px;
+        }
+
+        .theme-trigger {
+          gap: 5px;
+        }
+
+        .theme-menu {
+          position: fixed;
+          left: 10px;
+          right: 10px;
+          top: 48px;
+          min-width: 0;
+        }
+      }
+    </style>
+  </head>
+  <body data-theme="mono-light">
+    <a class="skip-link" href="#saturs">Pāriet uz saturu</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="#sakums">Datorikas <span>nedēļa</span></a>
+        <nav class="nav" aria-label="Galvenā navigācija">
+          <a href="#ievads">Ievads</a>
+          <a href="#pirmdiena">Pirmdiena</a>
+          <a href="#otrdiena">Otrdiena</a>
+          <a href="#tresdiena">Trešdiena</a>
+          <a href="#ceturtdiena">Ceturtdiena</a>
+          <a href="#piektdiena">Piektdiena</a>
+          <a href="#riki">Digitālie rīki</a>
+          <div class="theme-dropdown" id="themeDropdown">
+            <button
+              class="theme-trigger"
+              id="themeTrigger"
+              type="button"
+              aria-haspopup="listbox"
+              aria-expanded="false"
+              aria-label="Izvēlēties krāsu režīmu"
+            >
+              <span id="themeIcon" aria-hidden="true">☀️</span>
+              <span id="themeLabel">Monohroma · gaišais</span>
+              <span class="chevron" aria-hidden="true">⌄</span>
+            </button>
+            <div
+              class="theme-menu"
+              id="themeMenu"
+              role="listbox"
+              aria-label="Krāsu režīmi"
+            >
+              <button
+                class="theme-option active"
+                type="button"
+                role="option"
+                aria-selected="true"
+                data-theme-option="mono-light"
+              >
+                <span class="theme-option-icon">☀️</span
+                ><span>Monohroma · gaišais</span>
+              </button>
+              <button
+                class="theme-option"
+                type="button"
+                role="option"
+                aria-selected="false"
+                data-theme-option="mono-dark"
+              >
+                <span class="theme-option-icon">🌙</span
+                ><span>Monohroma · tumšais</span>
+              </button>
+              <button
+                class="theme-option"
+                type="button"
+                role="option"
+                aria-selected="false"
+                data-theme-option="ana-light"
+              >
+                <span class="theme-option-icon">🌿</span
+                ><span>Analoga · gaišais</span>
+              </button>
+              <button
+                class="theme-option"
+                type="button"
+                role="option"
+                aria-selected="false"
+                data-theme-option="ana-dark"
+              >
+                <span class="theme-option-icon">🌌</span
+                ><span>Analoga · tumšais</span>
+              </button>
+            </div>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main class="wrap" id="saturs">
+      <section class="hero reveal" id="sakums" aria-labelledby="title">
+        <div class="hero-copy">
+          <div class="eyebrow">Sākuma sadaļa · autora fotostāsts</div>
+          <h1 id="title">
+            Viena darba nedēļa Datorikas nodaļas studenta dzīvē
+          </h1>
+          <p class="lead">
+            Piecas dienas starp darbu, studijām un mājas darba vidi. Dažās
+            dienās mācības notiek pēc darba pie klēpjdatora, vienā dienā tās
+            pāriet klātienes lekcijās, bet piektdiena paliek bez
+            studijām, lai atgūtu enerģiju nākamajai nedēļai. Lapa veidota
+            latviski, ar autora fotogrāfijām un četriem krāsu režīmiem.
+          </p>
+          <div class="meta-grid" aria-label="Darba metadati">
+            <div class="meta-card">
+            <strong>Autors</strong><span>Oļegs Bačuļa ob23007</span>
+            </div>
+            <div class="meta-card">
+              <strong>Kurss</strong><span>DatZB021 Tīmekļa dizaina pamati</span>
+            </div>
+            <div class="meta-card">
+              <strong>Tēma</strong><span>Datorikas studenta darba nedēļa</span>
+            </div>
+          </div>
+        </div>
+        <figure class="hero-photo">
+          <img
+            src="working_mac.jpg"
+            alt="Klēpjdators uz palodzes pie atvērta loga ar zilu debesu skatu fonā"
+          />
+          <figcaption class="caption">
+              Noskaņas attēls: darba klēpjdators pie loga, kas parāda attālināto studiju un programmēšanas vidi.
+          </figcaption>
+        </figure>
+      </section>
+
+      <section class="section intro reveal" id="ievads">
+        <div class="eyebrow">Ievads</div>
+        <h2>Kā lasīt šo nedēļu?</h2>
+        <p>
+          Šī vienas lapas vietne ir veidota kā secīgs stāsts no pirmdienas līdz
+          piektdienai. Nedēļa nav vienāda katru dienu: sākumā dominē darbs un
+          īsa mācīšanās mājās, pēc tam darba dienas vakarā turpinās nopietnāks
+          studiju darbs, trešdienā parādās klātienes lekcijas, ceturtdienā viss
+          atkal notiek no mājām, bet piektdiena tiek atstāta atpūtai. Katra
+          sadaļa rāda vienu dienas ritmu, izmantojot autora fotogrāfijas kā
+          noskaņas un vides pierādījumu. Teksti rakstīti pirmajā personā, lai
+          darba, studiju un brīvā laika līdzsvars būtu uztverams kā personisks
+          nedēļas maršruts.
+        </p>
+        <div class="toc" aria-label="Lapas karte">
+          <a href="#pirmdiena">1. Darbs mājās</a><a href="#otrdiena">2. Studijas pēc darba</a
+          ><a href="#tresdiena">3. Lekcijas klātienē</a
+          ><a href="#ceturtdiena">4. Mājas režīms</a
+          ><a href="#piektdiena">5. Darbs bez studijām</a
+          ><a href="#riki">+ Digitālie rīki</a>
+        </div>
+      </section>
+
+      <section
+        class="section day reveal"
+        id="pirmdiena"
+        aria-labelledby="h-pirmdiena"
+      >
+        <figure class="day-image">
+          <img
+            src="uni_enterance.jpg"
+            loading="lazy"
+            alt="Latvijas Universitātes ēkas ieeja ar stikla durvīm un velosipēdu novietni"
+          />
+        </figure>
+        <div class="day-content">
+          <div class="eyebrow">01 · Pirmdiena</div>
+          <h3 id="h-pirmdiena">Darbs un neliela mācīšanās no mājām</h3>
+          <p>
+            Pirmdiena sākas mājās, bez steigas uz universitātes ēku. Galvenā dienas daļa ir veltīta darbam, tāpēc studijām paliek tikai mazāks vakara posms pēc darba laika beigām. No rīta pārbaudu darba uzdevumus, sakārtoju prioritātes un cenšos dienu sadalīt tā, lai vakarā vēl pietiktu spēka mācībām. Pēc darba neplānoju lielu lekciju vai projektu slodzi, jo uzmanība jau ir nogurusi. Tomēr īsa mācīšanās palīdz nezaudēt kontaktu ar studijām: pārskatu e-studiju paziņojumus, atveru lekciju materiālus un pierakstu, kas būs jādara vēlāk nedēļā. Mājas vide šajā dienā ir ērta, jo viss notiek pie viena galda un nav jātērē laiks ceļā. Pirmdienas mērķis nav izdarīt visu, bet mierīgi iesākt nedēļu un saprast, kurām lietām vēlāk būs vajadzīga lielāka uzmanība.
+          </p>
+          <div class="facts">
+            <div class="fact"><b>Fokuss</b>Darbs un īsa mācīšanās</div>
+            <div class="fact"><b>Vieta</b>Mājas darba vide</div>
+            <div class="fact"><b>Noskaņa</b>Mierīgs nedēļas sākums</div>
+          </div>
+        </div>
+      </section>
+
+      <section
+        class="section day reveal"
+        id="otrdiena"
+        aria-labelledby="h-otrdiena"
+      >
+        <figure class="day-image">
+          <img
+            src="work.jpg"
+            loading="lazy"
+            alt="Stikla biroju ēka, koki un pacēlājkrāns skaidrā dienā"
+          />
+        </figure>
+        <div class="day-content">
+          <div class="eyebrow">02 · Otrdiena</div>
+          <h3 id="h-otrdiena">Darbs un studijas pēc darba mājās</h3>
+          <p>
+            Otrdiena ir līdzīga darba diena, taču vakarā studijām tiek atvēlēts vairāk laika nekā pirmdien. Dienas pirmajā pusē koncentrējos uz darba pienākumiem, atbildu uz ziņām, pabeidzu aktuālos uzdevumus un cenšos neatlikt sīkumus uz vēlāku laiku. Pēc darba sākas otra dienas daļa - studijas no mājām. Tad pārslēdzos no darba vides uz mācību režīmu: atveru materiālus, pārskatu uzdevumu aprakstus un mēģinu virzīt uz priekšu praktiskos darbus. Šajā dienā īpaši svarīga ir disciplīna, jo nav fiziskas robežas starp darbu un universitāti. Viss notiek vienā telpā, tāpēc palīdz īsa pauze, sakārtots galds un skaidrs darāmo darbu saraksts. Otrdienas beigās parasti ir sajūta, ka diena bijusi gara, bet produktīva, jo izdevies savienot darbu ar studiju progresu.
+          </p>
+          <div class="facts">
+            <div class="fact"><b>Fokuss</b>Studijas pēc darba</div>
+            <div class="fact"><b>Vieta</b>Mājas un klēpjdators</div>
+            <div class="fact"><b>Noskaņa</b>Gara, bet produktīva diena</div>
+          </div>
+        </div>
+      </section>
+
+      <section
+        class="section day reveal"
+        id="tresdiena"
+        aria-labelledby="h-tresdiena"
+      >
+        <figure class="day-image">
+          <img
+            src="uni.jpg"
+            loading="lazy"
+            alt="Vēsturiska universitātes ēka ar arku logiem un ziedošiem krūmiem"
+          />
+        </figure>
+        <div class="day-content">
+          <div class="eyebrow">03 · Trešdiena</div>
+          <h3 id="h-tresdiena">Darbs un studijas klātienes lekcijās</h3>
+          <p>
+            Trešdienā nedēļas ritms mainās, jo pēc darba parādās klātienes studiju daļa. Šī diena prasa vairāk plānošanas nekā mājas dienas: jāņem līdzi nepieciešamās lietas, jāparedz ceļš un jārēķinās ar lekciju laikiem. Darba laikā cenšos pabeigt svarīgākos uzdevumus bez kavēšanās, lai pēc tam varētu pārslēgties uz universitātes vidi. Klātienes lekcijās ir vieglāk koncentrēties uz sarežģītākām tēmām, jo apkārt ir pasniedzējs, kursabiedri un konkrēta mācību atmosfēra. Var uzdot jautājumus, dzirdēt piemērus un uzreiz saprast, kuras tēmas vēl jāatkārto. Pēc lekcijām pierakstu galvenās atziņas, lai tās nepazustu starp darba un studiju uzdevumiem. Trešdiena ir nogurdinoša, bet ļoti vērtīga, jo tā atgādina, ka studijas nav tikai faili datorā, bet arī dzīva komunikācija.
+          </p>
+          <div class="facts">
+            <div class="fact"><b>Fokuss</b>Darbs un klātienes lekcijas</div>
+            <div class="fact"><b>Vieta</b>Universitātes vide</div>
+            <div class="fact"><b>Noskaņa</b>Intensīvs nedēļas vidus</div>
+          </div>
+        </div>
+      </section>
+
+      <section
+        class="section day reveal"
+        id="ceturtdiena"
+        aria-labelledby="h-ceturtdiena"
+      >
+        <figure class="day-image">
+          <img
+            src="drawing_close_to_uni.jpg"
+            loading="lazy"
+            alt="Liels sienas gleznojums ar tautiskiem motīviem un sarkanām ogām"
+          />
+        </figure>
+        <div class="day-content">
+          <div class="eyebrow">04 · Ceturtdiena</div>
+          <h3 id="h-ceturtdiena">Darbs un mācības no mājām</h3>
+          <p>
+            Ceturtdiena atkal paiet mājas režīmā, apvienojot darbu un studijas vienā digitālā vidē. No vienas puses, tas ir ērti, jo nav jāpārvietojas un var ātri pārslēgties starp darba uzdevumiem un mācību materiāliem. No otras puses, tieši šādā dienā ir viegli pazaudēt robežas starp pienākumiem. Tāpēc cenšos sadalīt dienu blokos: vispirms darbs, pēc tam pauze, un tikai tad studiju uzdevumi. Vakarā vairāk uzmanības pievēršu tam, kas jānoslēdz līdz nedēļas beigām. Pārskatu pierakstus, sakārtoju failus, pārbaudu kodu un atzīmēju neskaidros jautājumus. Mājas vide dod klusumu un kontroli pār tempu, bet prasa pašdisciplīnu. Ceturtdienas galvenais uzdevums ir nevis sākt daudz jaunu lietu, bet sakārtot jau iesākto, lai nedēļas noslēgums būtu mierīgāks.
+          </p>
+          <div class="facts">
+            <div class="fact"><b>Fokuss</b>Darbs un mācības mājās</div>
+            <div class="fact"><b>Vieta</b>Mājas darba galds</div>
+            <div class="fact"><b>Noskaņa</b>Sakārtošana pirms noslēguma</div>
+          </div>
+        </div>
+      </section>
+
+      <section
+        class="section day reveal"
+        id="piektdiena"
+        aria-labelledby="h-piektdiena"
+      >
+        <figure class="day-image">
+          <img
+            src="pc.jpg"
+            loading="lazy"
+            alt="Datora korpuss ar zilām un violetām gaismām, kas simbolizē vakara programmēšanu"
+          />
+        </figure>
+        <div class="day-content">
+          <div class="eyebrow">05 · Piektdiena</div>
+          <h3 id="h-piektdiena">Darbs bez studijām un mierīgs nedēļas noslēgums</h3>
+          <p>
+            Piektdienā studiju nav, tomēr darba pienākumi vēl turpinās. Pēc vairākām dienām, kurās bija jāapvieno darbs, lekcijas un mācīšanās mājās, šī diena šķiet mierīgāka, jo nav jādomā par universitātes uzdevumiem. No rīta galvenais fokuss ir uz darbu: jāpārbauda ziņas, jāizpilda plānotie uzdevumi un jāsakārto nedēļas pēdējie pienākumi. Tā kā nav lekciju un studiju termiņu, darba dienu ir vieglāk uztvert mierīgākā tempā. Pēc darba parādās vairāk brīva laika, ko var izmantot atpūtai, pastaigai vai tikšanās brīdim ar draugiem. Piektdiena palīdz pakāpeniski pāriet no produktīva režīma uz nedēļas nogali.
+          </p>
+          <div class="facts">
+            <div class="fact"><b>Fokuss</b>Darbs bez studijām</div>
+            <div class="fact"><b>Vieta</b>Mājas darba vide</div>
+            <div class="fact"><b>Noskaņa</b>Mierīgs nedēļas noslēgums</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section checklist reveal" id="riki">
+        <div class="eyebrow">Papildsadaļa · digitālā pieredze</div>
+        <h2>Digitālie rīki nedēļas garumā</h2>
+        <p>
+          Datorikas studenta nedēļā digitālie rīki palīdz noturēt kārtību starp
+          darbu, mājas mācībām un klātienes lekcijām. Tie ļauj ātri pārbaudīt
+          termiņus, saglabāt failus, rakstīt kodu un turpināt studijas arī pēc
+          darba dienas beigām. Kalendārs palīdz nepazaudēt lekciju laikus,
+          e-studijas parāda iesniedzamos uzdevumus, bet programmēšanas vide un
+          versiju kontrole ļauj strādāt ar projektu pakāpeniski. Šie rīki nav
+          tikai tehnisks papildinājums - tie veido ikdienas struktūru, īpaši
+          tad, ja lielākā daļa darba un mācību notiek no mājām.
+        </p>
+        <div class="tools-grid" aria-label="Digitālo rīku saraksts">
+          <article class="tool-card">
+            <div class="tool-icon" aria-hidden="true">📘</div>
+            <strong>E-studijas / Moodle</strong>
+            <p>
+              Kursu materiāli, paziņojumi, uzdevumu iesniegšana un atgriezeniskā
+              saite no pasniedzējiem.
+            </p>
+          </article>
+          <article class="tool-card">
+            <div class="tool-icon" aria-hidden="true">💬</div>
+            <strong>Teams / Zoom</strong>
+            <p>
+              Tiešsaistes lekcijas, konsultācijas un grupas tikšanās, kad nav
+              iespējams satikties klātienē.
+            </p>
+          </article>
+          <article class="tool-card">
+            <div class="tool-icon" aria-hidden="true">💻</div>
+            <strong>VS Code</strong>
+            <p>
+              Programmēšanas vide laboratorijas darbiem, mājasdarbiem un tīmekļa
+              vietnes koda sakārtošanai.
+            </p>
+          </article>
+          <article class="tool-card">
+            <div class="tool-icon" aria-hidden="true">🐙</div>
+            <strong>GitHub</strong>
+            <p>
+              Versiju kontrole, rezerves kopijas un komandas projekta izmaiņu
+              pārskatīšana vienuviet.
+            </p>
+          </article>
+          <article class="tool-card">
+            <div class="tool-icon" aria-hidden="true">☁️</div>
+            <strong>Google Drive</strong>
+            <p>
+              Failu glabāšana, prezentāciju koplietošana un piekļuve dokumentiem
+              no dažādām ierīcēm.
+            </p>
+          </article>
+          <article class="tool-card">
+            <div class="tool-icon" aria-hidden="true">🗓️</div>
+            <strong>Kalendārs un piezīmes</strong>
+            <p>
+              Termiņu, lekciju laiku un īsu ideju fiksēšana, lai nedēļas ritms
+              būtu pārskatāms.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <footer class="footer reveal">
+        <p>
+          <strong>Darba nosaukums:</strong> Viena darba nedēļa Datorikas nodaļas
+          studenta dzīvē<br /><strong>Autors:</strong> Oļegs Bačuļa ob23007<br /><strong>Gads:</strong> 2026
+        </p>
+      </footer>
+    </main>
+
+    <script>
+      const dropdown = document.getElementById("themeDropdown");
+      const trigger = document.getElementById("themeTrigger");
+      const label = document.getElementById("themeLabel");
+      const icon = document.getElementById("themeIcon");
+      const options = document.querySelectorAll(".theme-option");
+      const allowedThemes = [
+        "mono-light",
+        "mono-dark",
+        "ana-light",
+        "ana-dark",
+      ];
+      const themeData = {
+        "mono-light": { label: "Monohroma · gaišais", icon: "☀️" },
+        "mono-dark": { label: "Monohroma · tumšais", icon: "🌙" },
+        "ana-light": { label: "Analoga · gaišais", icon: "🌿" },
+        "ana-dark": { label: "Analoga · tumšais", icon: "🌌" },
+      };
+
+      function setTheme(theme) {
+        const safeTheme = allowedThemes.includes(theme) ? theme : "mono-light";
+        document.body.setAttribute("data-theme", safeTheme);
+        localStorage.setItem("theme", safeTheme);
+        label.textContent = themeData[safeTheme].label;
+        icon.textContent = themeData[safeTheme].icon;
+        options.forEach((option) => {
+          const isActive = option.dataset.themeOption === safeTheme;
+          option.classList.toggle("active", isActive);
+          option.setAttribute("aria-selected", String(isActive));
+        });
+      }
+
+      setTheme(localStorage.getItem("theme"));
+
+      trigger.addEventListener("click", (event) => {
+        event.stopPropagation();
+        const isOpen = dropdown.classList.toggle("open");
+        trigger.setAttribute("aria-expanded", String(isOpen));
+      });
+
+      options.forEach((option) => {
+        option.addEventListener("click", () => {
+          setTheme(option.dataset.themeOption);
+          dropdown.classList.remove("open");
+          trigger.setAttribute("aria-expanded", "false");
+        });
+      });
+
+      document.addEventListener("click", () => {
+        dropdown.classList.remove("open");
+        trigger.setAttribute("aria-expanded", "false");
+      });
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") {
+          dropdown.classList.remove("open");
+          trigger.setAttribute("aria-expanded", "false");
+        }
+      });
+
+      const revealItems = document.querySelectorAll(".reveal");
+
+      if ("IntersectionObserver" in window) {
+        const revealObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                revealObserver.unobserve(entry.target);
+              }
+            });
+          },
+          {
+            threshold: 0.12,
+            rootMargin: "0px 0px -60px 0px",
+          },
+        );
+
+        revealItems.forEach((item, index) => {
+          item.style.transitionDelay = `${Math.min(index * 70, 280)}ms`;
+          revealObserver.observe(item);
+        });
+      } else {
+        revealItems.forEach((item) => {
+          item.classList.add("is-visible");
+        });
+      }
+    </script>
+  </body>
+</html>
